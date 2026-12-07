@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Puntos de venta | Salgueros en Bogotá</title>
+  <meta name="description" content="Encuentra tu punto Salgueros en Bogotá: Colseguros, Éxito Country, Mazurén, Bulevar Niza, Plaza Central, Portal 80, Cafam Floresta, Diverplaza y Bazzar Alsacia.">
+  <meta name="theme-color" content="#442100">
+  <meta property="og:title" content="Puntos de venta | Salgueros en Bogotá">
+  <meta property="og:description" content="Encuentra tu punto Salgueros en Bogotá: Colseguros, Éxito Country, Mazurén, Bulevar Niza, Plaza Central, Portal 80, Cafam Floresta, Diverplaza y Bazzar Alsacia.">
+  <meta property="og:image" content="assets/img/tiendas/portal-80.jpg">
+  <link rel="icon" href="assets/img/sello.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=35">
+  <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+</head>
+<body data-page="puntos">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header id="site-header"></header>
+
+  <main id="contenido">
+    <section class="page-hero">
+      <div class="container page-hero__grid">
+        <div class="page-hero__text">
+          <nav class="breadcrumb" aria-label="Ruta"><a href="index.html">Inicio</a> / Puntos de venta</nav>
+          <span class="eyebrow">Visítanos</span>
+          <h1>Puntos de venta</h1>
+          <p>9 ubicaciones en Bogotá 📍 Busca la zona que te quede más cerca; además, mira por Waze cómo llegar 📍</p>
+        </div>
+        <div class="hero__visual hero__visual--compact" aria-hidden="true">
+          <div class="hero__ring"></div>
+          <div class="hero__plate">
+            <img src="assets/img/tiendas/portal-80.jpg" alt="Puntos de venta Salgueros" width="400" height="400">
+          </div>
+          <span class="callout callout--2"><i class="gold"></i>9 tiendas</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="toolbar-wrapper">
+      <div class="container">
+        <div class="toolbar">
+          <div class="chips" id="stores-chips" role="group" aria-label="Filtrar por zona"></div>
+        </div>
+      </div>
+    </div>
+
+    <section class="section" style="padding-top:1.5rem">
+      <div class="container">
+        <div class="store-grid" id="stores-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section--cream">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Mapa</span>
+          <h2>Todos los puntos en un mapa</h2>
+        </div>
+        <div class="map-embed reveal" id="stores-map" style="min-height: 460px; z-index: 1;"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="assets/vendor/leaflet/leaflet.js"></script>
+  <script src="js/data.js?v=35" defer></script>
+  <script src="js/main.js?v=35" defer></script>
+</body>
+</html>
