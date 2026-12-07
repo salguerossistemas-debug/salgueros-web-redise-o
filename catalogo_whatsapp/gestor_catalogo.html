@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestor de Catálogo WhatsApp — Salgueros</title>
+  <style>
+    :root {
+      --primary: #442100;
+      --primary-light: #613306;
+      --accent: #d97706;
+      --bg: #faf7f2;
+      --card-bg: #ffffff;
+      --text: #262626;
+      --text-muted: #57534e;
+      --border: #e7e5e4;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 24px; line-height: 1.5; }
+    .wrapper { max-width: 1200px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--border); padding-bottom: 16px; margin-bottom: 24px; }
+    h1 { color: var(--primary); font-size: 26px; font-weight: 800; }
+    .badge { background: var(--green-bg); color: var(--green); padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 13px; }
+    
+    .instruction-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 18px 22px; margin-bottom: 24px; }
+    .instruction-box h3 { color: #92400e; margin-bottom: 8px; font-size: 16px; font-weight: 700; }
+    .instruction-box p { font-size: 14px; color: #78350f; margin-bottom: 6px; }
+    .instruction-box ol { margin-left: 20px; font-size: 14px; color: #78350f; }
+    .instruction-box li { margin-bottom: 4px; }
+
+    .filters { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+    .filter-btn { background: #e7e5e4; border: none; padding: 8px 16px; border-radius: 999px; font-weight: 600; font-size: 13px; cursor: pointer; color: var(--text-muted); transition: all 0.2s; }
+    .filter-btn.active, .filter-btn:hover { background: var(--primary); color: white; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+    .card { background: var(--card-bg); border-radius: 14px; border: 1px solid var(--border); overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); display: flex; flex-direction: column; transition: transform 0.2s; }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.08); }
+    .card-img-wrap { position: relative; width: 100%; aspect-ratio: 1; background: #f5f5f4; overflow: hidden; }
+    .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .stamp-pill { position: absolute; top: 12px; right: 12px; background: rgba(68, 33, 0, 0.85); backdrop-filter: blur(4px); color: #fef08a; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; }
+
+    .card-body { padding: 18px; display: flex; flex-direction: column; flex-grow: 1; }
+    .card-tag { font-size: 11px; text-transform: uppercase; font-weight: 700; color: var(--accent); margin-bottom: 4px; letter-spacing: 0.5px; }
+    .card-title { font-size: 19px; color: var(--primary); margin-bottom: 6px; font-weight: 700; }
+    .card-pack { display: inline-block; background: #fef3c7; color: #92400e; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 6px; margin-bottom: 10px; width: fit-content; }
+    .card-desc { font-size: 14px; color: var(--text-muted); margin-bottom: 14px; flex-grow: 1; }
+    
+    .prices-list { background: #fafaf9; border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; font-size: 13px; }
+    .price-row { display: flex; justify-content: space-between; margin-bottom: 4px; }
+    .price-row:last-child { margin-bottom: 0; }
+    .price-label { color: var(--text-muted); font-weight: 500; }
+    .price-val { color: var(--primary); font-weight: 700; }
+
+    .btn-group { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+    .btn-copy { background: var(--primary); color: white; border: none; padding: 10px 14px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn-copy:hover { background: var(--primary-light); }
+    .btn-copy.copied { background: var(--green) !important; }
+    .btn-open-img { background: #f5f5f4; color: var(--text); border: 1px solid var(--border); padding: 8px 12px; border-radius: 8px; font-weight: 600; font-size: 12px; cursor: pointer; text-decoration: none; text-align: center; }
+    .btn-open-img:hover { background: #e7e5e4; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header>
+      <div>
+        <h1>Gestor de Catálogo Salgueros — WhatsApp</h1>
+        <p style="color: #78716c; font-size: 14px; margin-top: 4px;">37 productos con fotos optimizadas (800x800 con sello oficial) y textos exactos para WhatsApp Business.</p>
+      </div>
+      <span class="badge">Sello Artesanal Listo</span>
+    </header>
+
+    <div class="instruction-box">
+      <h3>🚀 Cómo cargarlo en WhatsApp en minutos:</h3>
+      <ol>
+        <li>Abre <a href="https://web.whatsapp.com" target="_blank" style="color: #92400e; font-weight: 700;">WhatsApp Web</a> en tu computadora.</li>
+        <li>Haz clic en tu perfil o los tres puntos &gt; <strong>Herramientas para la empresa &gt; Catálogo &gt; Añadir artículo nuevo</strong>.</li>
+        <li>Haz clic en <strong>"Ver foto"</strong> en la tarjeta del producto o arrastra la imagen desde la carpeta <code>catalogo_whatsapp/fotos_marca/</code>.</li>
+        <li>Presiona <strong>"📋 Copiar texto"</strong> aquí y pégalo en WhatsApp. ¡Listo! Ya queda con precios y descripción.</li>
+      </ol>
+    </div>
+
+    <div class="filters" id="cat-filters">
+      <button class="filter-btn active" onclick="filterCat('todos', this)">Todos</button>
+      <button class="filter-btn" onclick="filterCat('pasteles', this)">Pasteles</button>
+      <button class="filter-btn" onclick="filterCat('pasabocas', this)">Pasabocas</button>
+      <button class="filter-btn" onclick="filterCat('corazones', this)">Corazones</button>
+      <button class="filter-btn" onclick="filterCat('galletas', this)">Galletas</button>
+      <button class="filter-btn" onclick="filterCat('bebidas', this)">Bebidas</button>
+    </div>
+
+    <div class="grid" id="catalog-grid"></div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script>
+    const grid = document.getElementById('catalog-grid');
+    const products = window.SALGUEROS.products || [];
+    let currentCat = 'todos';
+
+    function render() {
+      const filtered = currentCat === 'todos' ? products : products.filter(p => p.cat === currentCat);
+      grid.innerHTML = filtered.map(p => {
+        const imgPath = 'fotos_marca/' + p.id + '.jpg';
+        
+        let priceText = '';
+        let pricesListHtml = '';
+        if (p.prices && p.prices.length > 0) {
+          pricesListHtml = '<div class="prices-list">' + p.prices.map(pr => `
+            <div class="price-row">
+              <span class="price-label">${pr.label} (${pr.unit || ''}):</span>
+              <span class="price-val">${pr.val}</span>
+            </div>
+          `).join('') + '</div>';
+          priceText = '\\nPrecios:\\n' + p.prices.map(pr => `• ${pr.label}: ${pr.val} (${pr.unit || ''})`).join('\\n');
+        } else if (p.price) {
+          pricesListHtml = `<div class="prices-list"><div class="price-row"><span class="price-label">Precio:</span><span class="price-val">${p.price}</span></div></div>`;
+          priceText = `\\nPrecio: ${p.price}`;
+        }
+
+        const copyText = `${p.name}\\nPresentación: ${p.pack}\\n${p.desc}${priceText}`;
+
+        return `
+          <div class="card" data-cat="${p.cat}">
+            <div class="card-img-wrap">
+              <img src="${imgPath}" onerror="this.src='../assets/img/productos/${p.id}.jpg'" alt="${p.name}">
+              <span class="stamp-pill">⭐ Sello Salgueros</span>
+            </div>
+            <div class="card-body">
+              <div class="card-tag">${p.cat}</div>
+              <h3 class="card-title">${p.name}</h3>
+              <span class="card-pack">${p.pack}</span>
+              <p class="card-desc">${p.desc}</p>
+              ${pricesListHtml}
+              <div class="btn-group">
+                <button class="btn-copy" onclick="copyData(this, '${encodeURIComponent(copyText)}')">
+                  📋 Copiar texto para WhatsApp
+                </button>
+                <a class="btn-open-img" href="${imgPath}" target="_blank">🔍 Ver / Descargar foto (800x800)</a>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterCat(cat, btn) {
+      currentCat = cat;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render();
+    }
+
+    function copyData(btn, text) {
+      navigator.clipboard.writeText(decodeURIComponent(text)).then(() => {
+        const oldText = btn.innerText;
+        btn.innerText = '✅ ¡Copiado al portapapeles!';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.innerText = oldText;
+          btn.classList.remove('copied');
+        }, 1800);
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+.vercel
+node_modules/
+scripts/
+assets/video/originales_pesados/
+test-*
+*.log
